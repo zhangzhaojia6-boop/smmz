@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>图一 · AI多智能体后统计流程（A3横向）</title>
+<style>
+@page { size: A3 landscape; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { font-family: "Microsoft YaHei", "SimHei", sans-serif; color: #0f172a; }
+body { width: 420mm; height: 297mm; padding: 4mm 5mm 5mm; background: #fff; overflow: hidden; position: relative; }
+
+.header { display: flex; justify-content: space-between; align-items: center; height: 14mm; padding-bottom: 1.5mm; border-bottom: 0.5mm solid #0b3d91; margin-bottom: 2mm; }
+.header h1 { font-size: 15pt; color: #0b3d91; font-weight: 800; letter-spacing: 0.4mm; }
+.header .tag { background: #10b981; color: #fff; padding: 0.8mm 2.5mm; border-radius: 1mm; font-size: 9pt; font-weight: 700; margin-left: 3mm; vertical-align: middle; }
+.header .sub { font-size: 8pt; color: #475569; text-align: right; line-height: 1.35; }
+.header .sub b { color: #0b3d91; }
+
+.swim { display: grid; grid-template-columns: 160mm 82mm 75mm 75mm; column-gap: 2.5mm; height: 267mm; }
+
+.col { display: flex; flex-direction: column; border: 0.3mm solid #cbd5e1; border-radius: 1.5mm; padding: 1.5mm; position: relative; background: #fafafa; }
+.col::after { content: '▶'; position: absolute; top: 50%; right: -3.5mm; transform: translateY(-50%); font-size: 11pt; color: #0b3d91; font-weight: 900; z-index: 5; }
+.col.last::after { display: none; }
+
+.col-head { color: #fff; padding: 1.2mm 2mm; border-radius: 1mm; margin-bottom: 1.5mm; text-align: left; }
+.col-head .n { font-size: 11pt; font-weight: 800; }
+.col-head .t { font-size: 7.5pt; font-weight: 400; opacity: 0.92; margin-left: 2mm; }
+.col-head .sub { font-size: 6.5pt; font-weight: 400; margin-top: 0.3mm; opacity: 0.9; }
+.col1 .col-head { background: #0369a1; }
+.col2 .col-head { background: #7c3aed; }
+.col3 .col-head { background: #c2410c; }
+.col4 .col-head { background: #b91c1c; }
+
+.shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 1mm; flex: 1; }
+.shop { border: 0.2mm solid #0369a1; background: #fff; border-radius: 0.8mm; padding: 0.7mm 1mm; font-size: 5.8pt; overflow: hidden; line-height: 1.2; display: flex; flex-direction: column; }
+.shop .sn { font-weight: 800; color: #0b3d91; font-size: 7pt; display: flex; justify-content: space-between; align-items: baseline; }
+.shop .sn .cnt { font-weight: 400; color: #64748b; font-size: 5.5pt; }
+.shop .lead { color: #334155; font-size: 5.2pt; border-bottom: 0.1mm dashed #cbd5e1; padding-bottom: 0.3mm; margin-bottom: 0.4mm; }
+.shop table { width: 100%; border-collapse: collapse; font-size: 5.2pt; }
+.shop th, .shop td { border: 0.1mm solid #cbd5e1; padding: 0.15mm 0.3mm; text-align: center; line-height: 1.15; vertical-align: middle; }
+.shop th { background: #dbeafe; font-weight: 700; color: #0b3d91; font-size: 5pt; }
+.shop td.ml { background: #f1f5f9; font-weight: 700; font-size: 4.8pt; white-space: nowrap; color: #0b3d91; }
+
+.agents { display: flex; flex-direction: column; gap: 1.2mm; flex: 1; }
+.agent { border: 0.25mm solid #7c3aed; background: #faf5ff; border-radius: 1mm; padding: 1.2mm 1.5mm; font-size: 7pt; }
+.agent .name { font-weight: 800; color: #6b21a8; font-size: 8pt; }
+.agent .tt { display: inline-block; background: #7c3aed; color: #fff; padding: 0.3mm 1.5mm; border-radius: 0.5mm; font-size: 6.2pt; margin-right: 1mm; font-weight: 600; }
+.agent .d { color: #475569; font-size: 6.5pt; margin-top: 0.5mm; line-height: 1.3; }
+
+.audits { display: flex; flex-direction: column; gap: 0.8mm; flex: 1; }
+.audit { border: 0.2mm solid #c2410c; background: #fff7ed; border-radius: 0.8mm; padding: 0.7mm 1.2mm; font-size: 6.2pt; line-height: 1.25; }
+.audit .role { font-weight: 800; color: #9a3412; font-size: 6.8pt; }
+.audit .act { color: #555; font-size: 5.6pt; }
+.audit .act b { color: #9a3412; }
+
+.deciders { display: flex; flex-direction: column; gap: 1.5mm; flex: 1; }
+.decider { border: 0.3mm solid #b91c1c; background: #fef2f2; border-radius: 1mm; padding: 1.5mm 1.8mm; font-size: 7pt; }
+.decider .title { font-weight: 800; color: #7f1d1d; font-size: 8.5pt; }
+.decider .sub { color: #64748b; font-size: 6pt; margin-top: 0.3mm; }
+.decider .tt { display: inline-block; background: #b91c1c; color: #fff; padding: 0.3mm 1.2mm; border-radius: 0.5mm; font-size: 6pt; margin-right: 1mm; font-weight: 600; }
+.decider ul { padding-left: 3.2mm; margin-top: 0.8mm; font-size: 6.5pt; line-height: 1.4; }
+.decider li { margin-bottom: 0.3mm; }
+
+.footer { position: absolute; bottom: 1.5mm; left: 5mm; right: 5mm; font-size: 6pt; color: #475569; border-top: 0.2mm solid #e2e8f0; padding-top: 1mm; display: flex; justify-content: space-between; }
+.footer b { color: #0b3d91; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>河南鑫泰铝业 · AI 多智能体自动化后统计流程总图<span class="tag">总耗时 10 分钟</span></h1>
+  </div>
+  <div class="sub">
+    <b>四层闭环：</b>一线主操填报 → AI 自动运算 → 车间主任审核 → 企业管理层决策<br>
+    <b>四要素：</b>责任到人 · 到职务 · 到动作 · 到时间
+  </div>
+</div>
+
+<div class="swim">
+  <!-- ========== 列1：一线填报 ========== -->
+  <div class="col col1">
+    <div class="col-head">
+      <div><span class="n">① 一线填报层 · 各机列主操</span><span class="t">交接班后 5 分钟</span></div>
+      <div class="sub">三班倒 · 具体到姓名/机列 · 企业微信提交 产量/能耗/耗材 3 项</div>
+    </div>
+    <div class="shop-grid">
+      <!-- 1 热轧 -->
+      <div class="shop">
+        <div class="sn">热轧<span class="cnt">62人</span></div>
+        <div class="lead">主任：孙飞伟 · 统计：孙艳柯</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">热轧机</td><td>马冲</td><td>姚建生</td><td>王建华</td></tr>
+          <tr><td class="ml">一副</td><td>张燕玲</td><td>朱江伟</td><td>李新鹏</td></tr>
+          <tr><td class="ml">二副</td><td>王红利</td><td>闫培瑜</td><td>李佳佳</td></tr>
+          <tr><td class="ml">中厚板</td><td colspan="3">李国杰(长白)</td></tr>
+        </table>
+      </div>
+      <!-- 2 铸锭 -->
+      <div class="shop">
+        <div class="sn">铸锭<span class="cnt">79人</span></div>
+        <div class="lead">主任：马宏武</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">1#铸造井</td><td>何怡明</td><td>王朝瑞</td><td>王亚飞</td></tr>
+          <tr><td class="ml">2-4#</td><td colspan="3">随班次轮配</td></tr>
+          <tr><td class="ml">班长</td><td>李欣欣</td><td>史海亭</td><td>杨幸峰</td></tr>
+          <tr><td class="ml">副主任</td><td>—</td><td>王泽星</td><td>邵建宾</td></tr>
+        </table>
+      </div>
+      <!-- 3 铸轧二 -->
+      <div class="shop">
+        <div class="sn">铸轧二<span class="cnt">32人</span></div>
+        <div class="lead">主任：刘红卫等 · 统计：孙俊桃</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">1#铸轧</td><td>王现委</td><td>贺传伟</td><td>邵现峰</td></tr>
+          <tr><td class="ml">2-8#</td><td colspan="3">随班次分配</td></tr>
+          <tr><td class="ml">班长</td><td>路指辉</td><td>邵林涛</td><td>王利翔</td></tr>
+        </table>
+      </div>
+      <!-- 4 铸轧三 -->
+      <div class="shop">
+        <div class="sn">铸轧三<span class="cnt">32人</span></div>
+        <div class="lead">主任：张文恒</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">1-9#</td><td>魏武强</td><td>李永军</td><td>马真强</td></tr>
+          <tr><td class="ml">班长</td><td>李丙森</td><td>朱丙玉</td><td>乔梁</td></tr>
+          <tr><td class="ml">主管</td><td colspan="3">张国杰/李国帅</td></tr>
+        </table>
+      </div>
+      <!-- 5 1650 -->
+      <div class="shop">
+        <div class="sn">1650冷轧<span class="cnt">14人</span></div>
+        <div class="lead">主任：高继伟/张进辉</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">1650主操</td><td>魏鹏许<br>孙朋飞</td><td>—</td><td>魏朋许<br>(连班)</td></tr>
+          <tr><td class="ml">副操</td><td>王国峰<br>陆见会</td><td>—</td><td>王国峰<br>(连班)</td></tr>
+        </table>
+      </div>
+      <!-- 6 2050 -->
+      <div class="shop">
+        <div class="sn">2050冷轧<span class="cnt">22人</span></div>
+        <div class="lead">主任：王兵兵 · 统计：秦柯星</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">2050主操</td><td>刘海猛</td><td>何朝杰</td><td>刘海猛</td></tr>
+          <tr><td class="ml">副操</td><td>张兵兵</td><td>—</td><td>张兵兵</td></tr>
+        </table>
+      </div>
+      <!-- 7 1850 -->
+      <div class="shop">
+        <div class="sn">1850冷轧<span class="cnt">13人</span></div>
+        <div class="lead">主任：待补</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">主操</td><td>—</td><td>—</td><td>班长:马程亮</td></tr>
+          <tr><td class="ml">副操</td><td>袁路阳</td><td>—</td><td>—</td></tr>
+        </table>
+      </div>
+      <!-- 8 拉矫 -->
+      <div class="shop">
+        <div class="sn">拉矫<span class="cnt">25人</span></div>
+        <div class="lead">主任：贾高杰 · 统计：贺晓艳</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">拉矫机</td><td>郝高雷<br>丁飞飞</td><td>司亚飞</td><td>孙浩奇<br>冯炯</td></tr>
+          <tr><td class="ml">退火炉12个</td><td colspan="3">拉矫主操兼管</td></tr>
+        </table>
+      </div>
+      <!-- 9 精整 -->
+      <div class="shop">
+        <div class="sn">精整<span class="cnt">27人</span></div>
+        <div class="lead">主任：邵浩宾 · 统计：李梦蒙</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>大夜</th></tr>
+          <tr><td class="ml">19辊</td><td>马兆丰<br>孙笑强</td><td>—</td><td>姚展鹏</td></tr>
+          <tr><td class="ml">纵剪</td><td>冯文昌(副)</td><td>—</td><td>张嘉诚(副)</td></tr>
+          <tr><td class="ml">当班负责</td><td>邵贝贝</td><td>—</td><td>邓博旭</td></tr>
+        </table>
+      </div>
+      <!-- 10 剪切 -->
+      <div class="shop">
+        <div class="sn">剪切<span class="cnt">24人</span></div>
+        <div class="lead">主任：刘少辉 · 统计：朱晓改</div>
+        <table>
+          <tr><th>机列</th><th colspan="3">白班主操</th></tr>
+          <tr><td class="ml">1-4#/重卷</td><td colspan="3">邵晓旭/刘亚明<br>马路航/刘朋杰/顾亚超</td></tr>
+          <tr><td class="ml">班长</td><td colspan="3">刘创森/兰宏涛</td></tr>
+        </table>
+      </div>
+      <!-- 11 新厂在线 -->
+      <div class="shop">
+        <div class="sn">新厂在线<span class="cnt">部分42人</span></div>
+        <div class="lead">主任：孙鹏/刘亚奇 · 当班：黄荣建</div>
+        <table>
+          <tr><th>机列</th><th colspan="2">白</th><th>夜</th></tr>
+          <tr><td class="ml">新厂南/北</td><td colspan="2">李保民<br>王红旗/姚举星</td><td>袁向东<br>孙录伟</td></tr>
+          <tr><td class="ml">班长</td><td colspan="2">赵治国</td><td>康岩磊</td></tr>
+        </table>
+      </div>
+      <!-- 12 园区在线 -->
+      <div class="shop">
+        <div class="sn">园区在线<span class="cnt">部分42人</span></div>
+        <div class="lead">当班：任勇勇 · 班长：张秀祥</div>
+        <table>
+          <tr><th>机列</th><th colspan="3">白班主操</th></tr>
+          <tr><td class="ml">园区南/北</td><td colspan="3">曹佳鑫/李自豪/张晓</td></tr>
+        </table>
+      </div>
+      <!-- 13 大修 -->
+      <div class="shop">
+        <div class="sn">大修<span class="cnt">20人</span></div>
+        <div class="lead">主任：张浩朋 · 副：云保恒</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th></tr>
+          <tr><td class="ml">磨床</td><td>4人</td><td>3人</td></tr>
+          <tr><td class="ml">车床25-1200</td><td>3人</td><td>2人</td></tr>
+          <tr><td class="ml">行车工</td><td>1人</td><td>1人</td></tr>
+        </table>
+      </div>
+      <!-- 14 回收 -->
+      <div class="shop">
+        <div class="sn">回收<span class="cnt">14人</span></div>
+        <div class="lead">主任：张根成 · 副：姚海龙 · 统计：赵丽千</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>夜</th></tr>
+          <tr><td class="ml">8吨炉</td><td>刘少龙</td><td>3人</td></tr>
+          <tr><td class="ml">2吨炉</td><td>姚海锋</td><td>3人</td></tr>
+          <tr><td class="ml">磨机</td><td>王建奇</td><td>3人</td></tr>
+        </table>
+      </div>
+      <!-- 15 淬火 -->
+      <div class="shop">
+        <div class="sn">金鸿鑫淬火<span class="cnt">38人</span></div>
+        <div class="lead">主任：贾春辉 · 班长：张小勇</div>
+        <table>
+          <tr><th>机列</th><th>白</th><th>小夜</th><th>夜</th></tr>
+          <tr><td class="ml">淬火开/收卷</td><td>刘保峰<br>王小波</td><td>—</td><td>—</td></tr>
+          <tr><td class="ml">矫直1#/2#</td><td>李可可</td><td>—</td><td>贾朝阳</td></tr>
+          <tr><td class="ml">抛光1#</td><td>赵涛</td><td>何增祥</td><td>邵冰洋</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 列2：AI 多智能体 ========== -->
+  <div class="col col2">
+    <div class="col-head">
+      <div><span class="n">② AI 多智能体运算层</span><span class="t">7:30 - 9:30</span></div>
+      <div class="sub">5 个 Agent 并行 · 主管：系统管理员(运维)</div>
+    </div>
+    <div class="agents">
+      <div class="agent">
+        <div class="name">收集 Agent</div>
+        <span class="tt">7:30-7:40</span>自动抓取各机列主操提交的产量/能耗/耗材
+        <div class="d">数据源：企业微信 + MES + 钉钉</div>
+      </div>
+      <div class="agent">
+        <div class="name">清洗 Agent</div>
+        <span class="tt">7:40-8:00</span>异常字段识别、规范化、去重补齐
+      </div>
+      <div class="agent">
+        <div class="name">汇总 Agent</div>
+        <span class="tt">8:00-8:30</span>分车间/分班次/分机列 汇总生产、能耗、成品率
+      </div>
+      <div class="agent">
+        <div class="name">分发 Agent</div>
+        <span class="tt">8:30-9:20</span>生成车间日报 + 总汇总表 + 文字日报
+        <div class="d">附表 5.1-5.2 · 推送各车间主任</div>
+      </div>
+      <div class="agent">
+        <div class="name">数据库 Agent</div>
+        <span class="tt">9:20-9:30</span>云端备案留档 · 推送公司管理层 / 计划科
+      </div>
+      <div class="agent" style="border-color:#059669;background:#ecfdf5;">
+        <div class="name" style="color:#065f46;">后勤数据同步</div>
+        <span class="tt" style="background:#059669;">7:30</span>同步提交
+        <div class="d">成品库主任 王×× · 计划科内勤 · 设备能耗专员 · 质检内勤 3 人<br>→ 企业微信提交出入库/合同量/总用电/合格率</div>
+      </div>
+      <div class="agent" style="border-color:#059669;background:#ecfdf5;">
+        <div class="name" style="color:#065f46;">HR 人事专员</div>
+        <span class="tt" style="background:#059669;">8:30-9:10</span>考勤核对
+        <div class="d">钉钉打卡 vs 车间上报 → 考勤日报表(6.1) → 公司管理层</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 列3：车间主任审核 ========== -->
+  <div class="col col3">
+    <div class="col-head">
+      <div><span class="n">③ 车间主任审核层</span><span class="t">9:30 - 9:50</span></div>
+      <div class="sub">10 位主任逐一核对签字 · 确认后推送公司管理层</div>
+    </div>
+    <div class="audits">
+      <div class="audit"><div class="role">热轧 · 孙飞伟</div><div class="act"><b>9:30-45</b> 审核 3 班产量/能耗/出勤 <b>9:50</b> 签字上报</div></div>
+      <div class="audit"><div class="role">铸锭 · 马宏武</div><div class="act"><b>9:30-45</b> 审核 4 台铸造井 <b>9:50</b> 签字</div></div>
+      <div class="audit"><div class="role">铸轧二 · 刘红卫/邵新德/李阳阳/李建武</div><div class="act"><b>9:30-45</b> 审核 8 条铸轧 <b>9:50</b> 签字</div></div>
+      <div class="audit"><div class="role">铸轧三 · 张文恒</div><div class="act"><b>9:30-45</b> 审核 9 条铸轧 <b>9:50</b> 签字</div></div>
+      <div class="audit"><div class="role">冷轧 · 高继伟/张进辉/王兵兵</div><div class="act"><b>9:30-45</b> 审核 1650/2050/1850 <b>9:50</b> 签字</div></div>
+      <div class="audit"><div class="role">剪切分厂 · 贾高杰/邵浩宾/刘少辉</div><div class="act"><b>9:30-45</b> 审核 3 条剪切线 <b>9:50</b> 签字</div></div>
+      <div class="audit"><div class="role">在线退火 · 孙鹏/刘亚奇</div><div class="act"><b>9:30-45</b> 审核新厂+园区 4 线 <b>9:50</b> 签字</div></div>
+      <div class="audit"><div class="role">大修 · 张浩朋/云保恒</div><div class="act"><b>9:30-45</b> 审核磨/车/行车 <b>9:50</b> 签字</div></div>
+      <div class="audit"><div class="role">回收 · 张根成/姚海龙</div><div class="act"><b>9:30-45</b> 审核炉/磨机 <b>9:50</b> 签字</div></div>
+      <div class="audit"><div class="role">金鸿鑫淬火 · 贾春辉</div><div class="act"><b>9:30-45</b> 审核淬火/矫直/抛光 <b>9:50</b> 签字</div></div>
+    </div>
+  </div>
+
+  <!-- ========== 列4：决策 ========== -->
+  <div class="col col4 last">
+    <div class="col-head">
+      <div><span class="n">④ 企业决策层</span><span class="t">9:50 - 10:00</span></div>
+      <div class="sub">核算成本 · 优化结构 · 定生产策略</div>
+    </div>
+    <div class="deciders">
+      <div class="decider">
+        <div class="title">企业管理层 · 总经理 / 副总</div>
+        <div class="sub">动作：核算生产成本 · 优化产品结构 · 改进生产策略</div>
+        <ul>
+          <li><span class="tt">9:35</span>接收 AI 汇总日报+人事日报</li>
+          <li><span class="tt">9:40</span>召开生产成本分析会（15 分钟）</li>
+          <li><span class="tt">9:50</span>工作安排 → 各车间群</li>
+        </ul>
+      </div>
+      <div class="decider">
+        <div class="title">计划科 · 科长 + 投料专员 + 平台输卡专员</div>
+        <div class="sub">3 人团队 · 制定次日生产计划</div>
+        <ul>
+          <li><span class="tt">9:35</span>接收 AI 汇总产量/合同量/成品库</li>
+          <li><span class="tt">9:45</span>生成次日投料 + 生产计划表</li>
+          <li><span class="tt">9:50</span>下发各车间厂长/主任</li>
+        </ul>
+      </div>
+      <div class="decider" style="border-color:#059669;background:#ecfdf5;">
+        <div class="title" style="color:#065f46;">关键收益</div>
+        <ul style="color:#065f46;">
+          <li>总耗时 <b>120 分钟 → 10 分钟</b></li>
+          <li>人工转录 <b>3 次 → 0 次</b></li>
+          <li>纸质报表 <b>126 张/日 → 0 张</b></li>
+          <li>数据准确率 由人眼核 → AI 自动</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div><b>责任链：</b>机列主操（姓名具体） → AI 多智能体汇总 → 车间主任审核签字 → 企业管理层决策/计划科下发</div>
+  <div><b>制图依据：</b>《铸轧铸锭（一）》《其余分厂（二）》排班表 2026-05-09 · 如人员变动以最新排班为准</div>
+</div>
+
+</body>
+</html>

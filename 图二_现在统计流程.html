@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>河南鑫泰铝业 · 现在统计流程（AI 前现状）</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: "Microsoft YaHei", "SimHei", sans-serif; background: #fff; color: #1a1a1a; }
+body { width: 2200px; padding: 24px 28px 34px; }
+
+.title-bar { text-align: center; margin-bottom: 8px; }
+.title-bar h1 { font-size: 34px; font-weight: 800; color: #7f1d1d; letter-spacing: 2px; }
+.title-bar .sub { font-size: 18px; color: #555; margin-top: 4px; letter-spacing: 1px; }
+.title-bar .tag { display: inline-block; background: #fecaca; color: #7f1d1d; padding: 2px 12px; border-radius: 4px; font-weight: 700; margin-left: 12px; }
+
+.layer { border: 2px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; position: relative; }
+.layer > .layer-tag { position: absolute; top: -12px; left: 14px; background: #fff; padding: 0 10px; font-weight: 800; font-size: 16px; letter-spacing: 1px; }
+
+.L-decision { border-color: #b91c1c; background: #fef2f2; }
+.L-decision > .layer-tag { color: #b91c1c; }
+.L-total    { border-color: #9a3412; background: #fff7ed; }
+.L-total    > .layer-tag { color: #9a3412; }
+.L-stat     { border-color: #1d4ed8; background: #eff6ff; }
+.L-stat     > .layer-tag { color: #1d4ed8; }
+.L-lead     { border-color: #065f46; background: #ecfdf5; }
+.L-lead     > .layer-tag { color: #065f46; }
+.L-source   { border-color: #0369a1; background: #f0f9ff; }
+.L-source   > .layer-tag { color: #0369a1; }
+
+.row { display: flex; gap: 10px; align-items: stretch; }
+.row.wrap { flex-wrap: wrap; }
+
+.card { background: #fff; border: 1.5px solid #94a3b8; border-radius: 6px; padding: 8px 10px; font-size: 13px; line-height: 1.45; }
+.card .role { font-weight: 800; font-size: 14px; color: #0b3d91; margin-bottom: 2px; }
+.card .meta { color: #555; font-size: 12px; margin-bottom: 4px; }
+.card .time { display: inline-block; background: #1d4ed8; color: #fff; padding: 1px 6px; border-radius: 3px; font-size: 11px; margin-right: 4px; }
+.card ol { padding-left: 18px; margin-top: 2px; }
+.card ol li { margin-bottom: 1px; }
+
+.card.decision { border-color: #b91c1c; } .card.decision .role { color: #b91c1c; } .card.decision .time { background: #b91c1c; }
+.card.total { border-color: #9a3412; } .card.total .role { color: #9a3412; } .card.total .time { background: #9a3412; }
+.card.lead { border-color: #065f46; } .card.lead .role { color: #065f46; } .card.lead .time { background: #065f46; }
+
+.ws-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.ws { background: #fff; border: 1.5px solid #0369a1; border-radius: 6px; padding: 6px 8px; font-size: 11.5px; line-height: 1.35; }
+.ws h4 { color: #0b3d91; font-size: 13px; font-weight: 800; margin-bottom: 2px; display: flex; justify-content: space-between; align-items: baseline; }
+.ws h4 .cnt { font-size: 11px; color: #64748b; font-weight: 400; }
+.ws .lead { color: #334155; font-size: 11.5px; margin-bottom: 4px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 3px; }
+.ws table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.ws table th, .ws table td { border: 1px solid #cbd5e1; padding: 2px 4px; text-align: center; vertical-align: middle; }
+.ws table th { background: #e0f2fe; font-weight: 700; color: #0b3d91; }
+.ws table td.ml { background: #f8fafc; font-weight: 700; color: #0b3d91; white-space: nowrap; }
+.ws .foot { font-size: 10.5px; color: #475569; margin-top: 4px; padding-top: 3px; border-top: 1px dashed #cbd5e1; }
+
+.arrow-up { text-align: center; font-size: 22px; color: #b91c1c; font-weight: 800; margin: 2px 0; line-height: 1; }
+
+.flex-1 { flex: 1; }
+.flex-2 { flex: 2; }
+.flex-3 { flex: 3; }
+
+.footnote { margin-top: 14px; font-size: 12px; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 8px; }
+.footnote strong { color: #7f1d1d; }
+
+.pain { display: inline-block; background: #fee2e2; color: #7f1d1d; border: 1px solid #fecaca; padding: 1px 6px; border-radius: 3px; font-size: 11px; margin-right: 4px; }
+</style>
+</head>
+<body>
+
+<div class="title-bar">
+  <h1>河南鑫泰铝业 · 现在（AI 前）统计流程总图
+    <span class="tag">总耗时 ≈ 2 小时 / 多人工 / 多次转录</span>
+  </h1>
+  <div class="sub">责任到人 · 到职务 · 到动作 · 到时间 ｜ 一线填报层 = 各机列主操（三班倒·具体到姓名/机列）</div>
+</div>
+
+<!-- ========== 第五层：分析决策层 ========== -->
+<div class="layer L-decision">
+  <span class="layer-tag">⑤ 分析决策层（9:30 - 10:00）</span>
+  <div class="row" style="margin-top: 4px;">
+    <div class="card decision flex-1">
+      <div class="role">企业管理层 · 总经理 / 副总</div>
+      <div class="meta">动作：①核算生产成本 &nbsp; ②优化产品结构 &nbsp; ③改进生产策略</div>
+      <div><span class="time">9:30</span> 接收总统计汇总表 + 文字日报 + 人事考勤日报</div>
+      <div><span class="time">9:40</span> 召开生产成本分析会</div>
+      <div><span class="time">10:00</span> 将工作安排反馈至各车间厂长/主任群</div>
+    </div>
+    <div class="card decision flex-1">
+      <div class="role">计划科 · 科长 + 投料专员 + 平台输卡专员</div>
+      <div class="meta">动作：①分析数据 &nbsp; ②制定次日生产计划 &nbsp; ③平台输卡片</div>
+      <div><span class="time">9:30</span> 接收总统计推送的汇总表</div>
+      <div><span class="time">9:50</span> 制定次日投料/生产计划</div>
+      <div><span class="time">10:00</span> 下发至各车间</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-up">▲</div>
+
+<!-- ========== 第四层：统筹运算层（总统计 + 人事） ========== -->
+<div class="layer L-total">
+  <span class="layer-tag">④ 统筹运算层（7:30 - 9:35）</span>
+  <div class="row" style="margin-top: 4px;">
+    <div class="card total flex-2">
+      <div class="role">总统计专员 · 1 人</div>
+      <div class="meta">数据源：微信接收 7 个车间统计发送的线上数据报表 + 后勤 3 个部门报表</div>
+      <div><span class="time">7:30-8:30</span> 接收各车间统计发送的产量/能耗/耗材报表（共 12 张·附表 3.1-3.12）<span class="pain">耗时 60 分钟</span></div>
+      <div><span class="time">7:30-8:30</span> 接收后勤部门报表：成品率、成品库出入量、总用电（3 张·附表 4.1-4.3）<span class="pain">耗时 60 分钟</span></div>
+      <div><span class="time">8:30-9:20</span> 键盘录入 Excel + 电脑运算<span class="pain">耗时 50 分钟</span></div>
+      <div><span class="time">9:20-9:30</span> 输出生产汇总表 + 文字日报（附表 5.1-5.2）<span class="pain">耗时 10 分钟</span></div>
+      <div><span class="time">9:30</span> 汇总表 + 文字日报 → 报公司管理层</div>
+    </div>
+    <div class="card total flex-1">
+      <div class="role">人事专员（HR）· 1 人</div>
+      <div class="meta">数据源：各车间统计上报考勤 + 钉钉打卡数据</div>
+      <div><span class="time">7:30-8:30</span> 等待接收各车间统计上报考勤<span class="pain">耗时 60 分钟</span></div>
+      <div><span class="time">8:30</span> 导出钉钉考勤打卡数据<span class="pain">耗时 10 分钟</span></div>
+      <div><span class="time">8:40</span> 车间上报 vs 钉钉打卡 核对异常<span class="pain">耗时 30 分钟</span></div>
+      <div><span class="time">9:00</span> 生成文字日报 + 考勤日报表（附表 6.1）<span class="pain">耗时 10 分钟</span></div>
+      <div><span class="time">9:10</span> 微信发送至公司管理层</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-up">▲</div>
+
+<!-- ========== 第三层：后勤数据填报层 ========== -->
+<div class="layer L-lead">
+  <span class="layer-tag">③ 后勤数据填报层（7:30 前完成）</span>
+  <div class="row" style="margin-top: 4px;">
+    <div class="card lead flex-1">
+      <div class="role">成品库负责人 · 主任 + 内勤</div>
+      <div><span class="time">7:30前</span> MES 导出出入库数据 → 企业微信/表格发送总统计</div>
+    </div>
+    <div class="card lead flex-1">
+      <div class="role">计划科内勤 · 1 人</div>
+      <div><span class="time">7:30前</span> 导出合同量数据 → 微信发送总统计</div>
+    </div>
+    <div class="card lead flex-1">
+      <div class="role">设备部能耗专员 · 1 人</div>
+      <div><span class="time">7:30前</span> 抄全厂总用电/空压机/制水机读数 → 微信发送总统计</div>
+    </div>
+    <div class="card lead flex-1">
+      <div class="role">质检科内勤 · 3 人</div>
+      <div><span class="time">7:30前</span> 汇总各车间成品率/合格率 → 微信发送总统计</div>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-up">▲</div>
+
+<div class="arrow-up">▲</div>
+
+<!-- ========== 第二层：车间统计数据迁移层 ========== -->
+<div class="layer L-stat">
+  <span class="layer-tag">② 数据迁移层 · 车间统计（7:30 - 8:40）</span>
+  <div style="font-size:12px; color:#475569; margin-bottom:6px;">
+    <b>统一动作：</b>
+    ① 7:30 整理桌上各班长上传的 9 张纸质报表（产量/能耗/耗材 × 三班）
+    ② 7:35 按纸质数据编辑文字版微信 → 对应车间主任
+    ③ 8:30 键盘输入到电脑 Excel（共 9 张·附表 2.1-2.9）→ 微信发送总统计
+    ④ 8:40 将各班长统计的出勤人数发送至人事
+  </div>
+  <div class="row wrap">
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">热轧车间统计 · 孙艳柯</div><div><span class="time">7:30</span> 整理 3 张纸质 → <span class="time">8:30</span> Excel → <span class="time">8:40</span> 出勤发人事</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">铸锭车间统计 · 待补</div><div>同上：纸质 → 微信 → Excel → 总统计</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">铸轧二统计 · 孙俊桃</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">铸轧三统计 · 待补</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">冷轧 2050 统计 · 秦柯星</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">冷轧 1650 / 1850 统计 · 待补</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">拉矫（剪切分厂）统计 · 贺晓艳</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">精整统计 · 李梦蒙</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">剪切统计 · 朱晓改</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">新厂在线统计 · 待补</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">园区在线统计 · 待补</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">回收车间统计 · 赵丽千</div><div>同上</div></div>
+    <div class="card flex-1"><div class="role" style="color:#1d4ed8;">大修车间统计 · 待补</div><div>同上</div></div>
+  </div>
+</div>
+
+<div class="arrow-up">▲</div>
+
+<!-- ========== 第一层：一线采集层（各机列主操·三班倒） ========== -->
+<div class="layer L-source">
+  <span class="layer-tag">① 一线采集层 · 各机列主操（三班倒·具体到姓名/机列）｜ 交接班后 5 分钟</span>
+  <div style="font-size:12px; color:#475569; margin-bottom:6px;">
+    <b>统一动作：</b>
+    ① 交接班时从对应班次机列主操操作台收取手写产量/能耗/耗材（各 1 张）
+    ② 车间办公室领空白报表 3 张
+    ③ 笔填写（约 3 分钟）
+    ④ 填完提交车间统计办公桌（附表 1.1-1.3）。&nbsp; <b>责任：</b>当班班长汇总 + 对应机列主操提供原始数据。
+  </div>
+  <div class="ws-grid">
+
+    <div class="ws">
+      <h4>热轧车间 <span class="cnt">62 人</span></h4>
+      <div class="lead">主任：孙飞伟 ｜ 统计：孙艳柯</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜主操</th><th>大夜主操</th></tr>
+        <tr><td class="ml">热轧机</td><td>马冲</td><td>姚建生</td><td>王建华</td></tr>
+        <tr><td class="ml">一副</td><td>张燕玲</td><td>朱江伟</td><td>李新鹏</td></tr>
+        <tr><td class="ml">二副</td><td>王红利</td><td>闫培瑜</td><td>李佳佳</td></tr>
+        <tr><td class="ml">中厚板（长白）</td><td colspan="3">李国杰</td></tr>
+        <tr><td class="ml">当班副主任</td><td>马帅锋</td><td>（值守）</td><td>李现龙</td></tr>
+      </table>
+      <div class="foot">班长角色由副主任兼 · 手写数据 → 3 张纸质报表</div>
+    </div>
+
+    <div class="ws">
+      <h4>铸锭车间 <span class="cnt">79 人</span></h4>
+      <div class="lead">主任：马宏武</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜主操</th><th>大夜主操</th></tr>
+        <tr><td class="ml">1# 铸造井</td><td>何怡明</td><td>王朝瑞</td><td>王亚飞</td></tr>
+        <tr><td class="ml">2# / 3# / 4#</td><td colspan="3">各机列随班次轮配</td></tr>
+        <tr><td class="ml">班长</td><td>李欣欣</td><td>史海亭</td><td>杨幸峰</td></tr>
+        <tr><td class="ml">副主任</td><td>—</td><td>王泽星</td><td>邵建宾</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>铸轧二车间 <span class="cnt">32 人</span></h4>
+      <div class="lead">主任：刘红卫/邵新德/李阳阳/李建武 ｜ 统计：孙俊桃</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜主操</th><th>大夜主操</th></tr>
+        <tr><td class="ml">1# 铸轧</td><td>王现委</td><td>贺传伟</td><td>邵现峰</td></tr>
+        <tr><td class="ml">2#-8#</td><td colspan="3">各机列随班次分配</td></tr>
+        <tr><td class="ml">班长</td><td>路指辉</td><td>邵林涛</td><td>王利翔</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>铸轧三车间 <span class="cnt">32 人</span></h4>
+      <div class="lead">主任：张文恒 ｜ 班长：张国杰/李国帅</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜主操</th><th>大夜主操</th></tr>
+        <tr><td class="ml">1#-9# 铸轧</td><td>魏武强</td><td>李永军</td><td>马真强</td></tr>
+        <tr><td class="ml">班长</td><td>李丙森</td><td>朱丙玉</td><td>乔梁</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>1650 冷轧 <span class="cnt">14 人</span></h4>
+      <div class="lead">主任：高继伟/张进辉</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜</th><th>大夜(连班)</th></tr>
+        <tr><td class="ml">1650# 主操</td><td>魏鹏许/孙朋飞</td><td>—</td><td>魏朋许</td></tr>
+        <tr><td class="ml">副操</td><td>王国峰/陆见会</td><td>—</td><td>王国峰</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>2050 冷轧 <span class="cnt">22 人</span></h4>
+      <div class="lead">主任：王兵兵 ｜ 统计：秦柯星</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜主操</th><th>大夜(连班)</th></tr>
+        <tr><td class="ml">2050# 主操</td><td>刘海猛</td><td>何朝杰</td><td>刘海猛</td></tr>
+        <tr><td class="ml">副操</td><td>张兵兵</td><td>—</td><td>张兵兵</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>1850 冷轧 <span class="cnt">13 人</span></h4>
+      <div class="lead">主任：待补</div>
+      <table>
+        <tr><th>机列</th><th>白班</th><th>小夜</th><th>大夜</th></tr>
+        <tr><td class="ml">主操</td><td>—</td><td>—</td><td>班长：马程亮</td></tr>
+        <tr><td class="ml">副操</td><td>袁路阳</td><td>—</td><td>—</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>拉矫（剪切分厂） <span class="cnt">25 人</span></h4>
+      <div class="lead">主任：贾高杰 ｜ 统计：贺晓艳</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜主操</th><th>大夜主操</th></tr>
+        <tr><td class="ml">拉矫机</td><td>郝高雷/丁飞飞<br>孙炎辉/姚留洋</td><td>司亚飞</td><td>孙浩奇/冯炯</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>精整大修 <span class="cnt">27 人</span></h4>
+      <div class="lead">主任：邵浩宾 ｜ 统计：李梦蒙</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜</th><th>大夜主操</th></tr>
+        <tr><td class="ml">19 辊/新19辊</td><td>马兆丰/孙笑强</td><td>—</td><td>姚展鹏</td></tr>
+        <tr><td class="ml">当班负责人</td><td>邵贝贝</td><td>—</td><td>邓博旭</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>剪切车间 <span class="cnt">24 人</span></h4>
+      <div class="lead">主任：刘少辉 ｜ 统计：朱晓改</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>班长</th></tr>
+        <tr><td class="ml">1#-4# / 重卷</td><td>邵晓旭/刘亚明<br>马路航/刘朋杰/顾亚超</td><td>刘创森/兰宏涛</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>新厂在线退火 <span class="cnt">部分 42 人</span></h4>
+      <div class="lead">主任：孙鹏/刘亚奇 ｜ 当班负责人：黄荣建</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>夜班主操</th></tr>
+        <tr><td class="ml">新厂南/北</td><td>李保民/王红旗/姚举星</td><td>袁向东/孙录伟</td></tr>
+        <tr><td class="ml">班长</td><td>赵治国</td><td>康岩磊</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>园区在线退火 <span class="cnt">部分 42 人</span></h4>
+      <div class="lead">当班负责人：任勇勇 ｜ 班长：张秀祥</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th></tr>
+        <tr><td class="ml">园区南/北</td><td>曹佳鑫/李自豪/张晓</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>大修车间 <span class="cnt">20 人</span></h4>
+      <div class="lead">主任：张浩朋 ｜ 副主任：云保恒</div>
+      <table>
+        <tr><th>机列</th><th>白班</th><th>小夜</th></tr>
+        <tr><td class="ml">磨床/车床/行车</td><td>磨4+车3+行1</td><td>磨3+车2+行1</td></tr>
+      </table>
+      <div class="foot">由当班班长代上报 3 张报表</div>
+    </div>
+
+    <div class="ws">
+      <h4>回收车间 <span class="cnt">14 人</span></h4>
+      <div class="lead">主任：张根成 ｜ 副主任：姚海龙 ｜ 统计：赵丽千</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>夜班</th></tr>
+        <tr><td class="ml">8吨炉/2吨炉/磨机</td><td>刘少龙/姚海锋/王建奇</td><td>炉子3+磨机3</td></tr>
+      </table>
+    </div>
+
+    <div class="ws">
+      <h4>金鸿鑫淬火 <span class="cnt">38 人</span></h4>
+      <div class="lead">主任：贾春辉 ｜ 班长：张小勇</div>
+      <table>
+        <tr><th>机列</th><th>白班主操</th><th>小夜</th><th>夜班</th></tr>
+        <tr><td class="ml">淬火开/收卷</td><td>刘保峰/王小波</td><td>—</td><td>—</td></tr>
+        <tr><td class="ml">矫直机 1#/2#</td><td>李可可</td><td>—</td><td>贾朝阳</td></tr>
+        <tr><td class="ml">抛光机 1#</td><td>赵涛</td><td>何增祥</td><td>邵冰洋</td></tr>
+        <tr><td class="ml">锯切机</td><td>孙崖峰</td><td>—</td><td>—</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="footnote">
+  <strong>现状痛点：</strong>
+  <span class="pain">3 次人工转录</span>（手写→微信→Excel）
+  <span class="pain">14 车间 × 3 班 × 3 报表 = 126 张纸/天</span>
+  <span class="pain">总耗时 ≈ 2 小时</span>
+  <span class="pain">数据核对靠人眼</span>
+  <span class="pain">考勤/生产数据割裂</span><br>
+  <strong>责任链（现状）：</strong>
+  各机列当班主操手写 → 班长汇总填表 → 车间统计 纸质→微信→Excel → 总统计键盘录入 → 企业管理层/计划科 ｜ <b>节点多、转录多、延迟高</b>。<br>
+  <strong>制图依据：</strong>《铸轧铸锭出勤班次表（一）》《其余分厂出勤班次表（二）》2026-05-09，原《现在统计流程》Visio 图领导批注版。
+</div>
+
+</body>
+</html>
