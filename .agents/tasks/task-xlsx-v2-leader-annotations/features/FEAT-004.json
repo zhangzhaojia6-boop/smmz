@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-004",
+  "type": "chore",
+  "description": "Commit the v2 deliverables to a new branch feat/xlsx-v2-leader-annotations. Add .gitignore for .tmp_scans/ and scripts/_rosters_probe.txt. DO NOT push to main and DO NOT push anywhere (branch only, no remote push).",
+  "status": "completed",
+  "steps": [
+    "Confirm current branch is main: `git -C /projects/sandbox/smmz rev-parse --abbrev-ref HEAD` - if not main, STOP and mark blocked (non-retryable, detail='unexpected starting branch').",
+    "Create or append to /projects/sandbox/smmz/.gitignore these lines (one per line, no duplicates): '.tmp_scans/', 'scripts/_rosters_probe.txt', '*.pdf', '*.png', '*.html', '!图一_AI智能体后统计流程_v2.xlsx', '!图二_现在统计流程_v2.xlsx' - NOTE: the pdf/png/html rules ensure legacy artifacts aren't accidentally committed by this task, but .xlsx is not excluded. If .gitignore already has any of these lines, do not duplicate them.",
+    "Create the task doc at /projects/sandbox/smmz/.agents/tasks/xlsx-v2-leader-annotations.md (also symlink or just duplicate summary inside task state dir is fine - spec path is exactly .agents/tasks/xlsx-v2-leader-annotations.md). Content: sections (1) 目标 (2) 输入与产物 (3) 字体/配色规格 (4) 数据来源可溯 (5) 领导批注映射表 (6) 下一步迭代建议. Keep under 300 lines.",
+    "Checkout new branch: `git -C /projects/sandbox/smmz checkout -b feat/xlsx-v2-leader-annotations`.",
+    "Stage ONLY: `git add 图一_AI智能体后统计流程_v2.xlsx 图二_现在统计流程_v2.xlsx scripts/annotations.txt scripts/parse_rosters.py scripts/rosters.json scripts/build_workflow_data.py scripts/gen_xlsx.py .agents/tasks/xlsx-v2-leader-annotations.md .agents/tasks/task-xlsx-v2-leader-annotations/ .gitignore` (use the git -C flag for all git commands).",
+    "Verify with `git -C /projects/sandbox/smmz status --short` that NO pdf, html, png, or vsdx is staged. Verify .tmp_scans/ and scripts/_rosters_probe.txt are NOT staged. If any forbidden file is staged, unstage it (git reset HEAD <file>) and re-check.",
+    "Commit: `git -C /projects/sandbox/smmz commit -m 'feat(workflow): v2 statistics flow xlsx with leader annotations' -m '- 图一 AI-after and 图二 current-state workbooks, 5 sheets each' -m '- names parsed from roster xlsx only, missing -> (排班待定)' -m '- SimHei bold CN + Times New Roman bold EN, pain column FFC00000' -m '- first-line layer exploded by machine line x 白班/小夜/大夜'`",
+    "Do NOT push. Print `git -C /projects/sandbox/smmz log --oneline -n 3` and `git -C /projects/sandbox/smmz branch --show-current` as final evidence."
+  ],
+  "acceptance_criteria": [
+    "`git -C /projects/sandbox/smmz branch --show-current` prints feat/xlsx-v2-leader-annotations.",
+    "`git -C /projects/sandbox/smmz log --oneline -n 1` shows a new commit authored in this session.",
+    "No push to any remote happened (reflog/HEAD still local; do not run git push).",
+    "Staged file list contains the two .xlsx, the four scripts, rosters.json, annotations.txt, task doc, task state dir, .gitignore - nothing more.",
+    "`git -C /projects/sandbox/smmz ls-files .tmp_scans/` is empty; `git -C /projects/sandbox/smmz ls-files scripts/_rosters_probe.txt` is empty."
+  ],
+  "verification": [
+    "git -C /projects/sandbox/smmz branch --show-current | grep -x 'feat/xlsx-v2-leader-annotations'",
+    "git -C /projects/sandbox/smmz log --oneline -n 1",
+    "git -C /projects/sandbox/smmz show --stat HEAD",
+    "test -z \"$(git -C /projects/sandbox/smmz ls-files .tmp_scans/)\"",
+    "test -z \"$(git -C /projects/sandbox/smmz ls-files scripts/_rosters_probe.txt)\""
+  ],
+  "blocked_reason": null,
+  "findings": "Branch feat/xlsx-v2-leader-annotations created off main; commit 95a1e89 landed with 17 files, 4169 insertions. Staged explicitly (no -A/.): 2 xlsx + 6 scripts (parse_rosters, build_workflow_data, gen_xlsx, annotations.txt, rosters.json, extract_scans, probe_rosters) + task doc .agents/tasks/xlsx-v2-leader-annotations.md + task state dir .agents/tasks/task-xlsx-v2-leader-annotations/ (context.json + task.json + 4 feature files) + .gitignore. No pdf/html/png/vsdx staged; no .tmp_scans/ staged (git ls-files .tmp_scans/ returned empty); no scripts/_rosters_probe.txt staged. Working tree clean. No git push performed. Deviations from FEAT-004 original spec: (a) .gitignore narrowed from blanket '*.pdf'/'*.png'/'*.html' (which would have required negative !图一_v2.xlsx style exceptions for any future xlsx-adjacent artifacts) to an explicit list of the 18 legacy v1 filenames plus .tmp_scans/ + scripts/_rosters_probe.txt + *.tmp + __pycache__/ + .DS_Store; user approved this narrowing in the delegation prompt. (b) Also staged scripts/extract_scans.py + scripts/probe_rosters.py (the dev tooling that produced .tmp_scans/ and _rosters_probe.txt) per user direction; user can `git rm --cached` later if undesired. (c) Host global git config at /root/.config/git/ignore has '.agents/' ignored, which forced `git add -f .agents/...` on the task doc + task state dir (non-interactive, not `-A`); files appear tracked in final ls-files. Evidence captured: git branch --show-current, git log --oneline -n 3, git show --stat HEAD, empty ls-files for the two forbidden paths. Nothing pushed, branch local-only as required."
+}

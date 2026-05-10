@@ -1,0 +1,28 @@
+# Large scanned page PNGs + probe output - dev-only, re-derivable from the two roster xlsx
+.tmp_scans/
+scripts/_rosters_probe.txt
+
+# Legacy v1 deliverables (fabricated names) - NEVER re-committed for v2
+图一_AI智能体后统计流程.html
+图一_AI智能体后统计流程.pdf
+图一_AI智能体后统计流程.png
+图一_AI智能体后统计流程_A3.html
+图一_AI智能体后统计流程_A3.pdf
+图一_AI智能体后统计流程_A3.png
+图一_AI智能体后统计流程_A3_黑白.html
+图一_AI智能体后统计流程_A3_黑白.pdf
+图一_AI智能体后统计流程_A3_黑白.png
+图二_现在统计流程.html
+图二_现在统计流程.pdf
+图二_现在统计流程.png
+图二_现在统计流程_A3.html
+图二_现在统计流程_A3.pdf
+图二_现在统计流程_A3.png
+图二_现在统计流程_A3_黑白.html
+图二_现在统计流程_A3_黑白.pdf
+图二_现在统计流程_A3_黑白.png
+
+# Local intermediate artifacts
+*.tmp
+__pycache__/
+.DS_Store
