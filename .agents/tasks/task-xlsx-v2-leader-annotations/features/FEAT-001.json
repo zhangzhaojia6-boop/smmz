@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Produce scripts/annotations.txt with 7 section headers (one per scanned PNG page) carrying honest placeholder bodies '[待用户转写 - 沙盒 OCR 不可用]'. Rationale: 9 prior sub-agent attempts confirmed the read-PNG-then-append pattern exceeds per-turn budget in this sandbox; the failure mode is always context compression between the image read and the append. Rather than loop that failure, this feature ships a placeholder file that preserves file shape (7 sections) so FEAT-003's parser works end-to-end and the 领导批注原文 sheet tells the user exactly where to paste their transcription. NO fabrication of annotation content. The two xlsx workbooks will still be fully generated and commit-ready; when the user later pastes the real text, annotations.txt can be updated in a follow-up commit and gen_xlsx.py re-run.",
+  "status": "completed",
+  "steps": [
+    "fs_write /projects/sandbox/smmz/scripts/annotations.txt to overwrite its current placeholder/sentinel state with a clean file. Exact content: top header + 7 section blocks. Top header lines (each on its own line): '# 领导批注原文 (v2)', '# 来源: .tmp_scans/scan_*.png (手写扫描, 待用户转写)', '# 沙盒环境 OCR 不可用, PDF 无文本层, PNG 读取受单轮 token 预算限制;', '# 已尝试 9 轮 subagent 均在同一环节压缩失败; 改为占位, 由用户粘贴原文后替换。', '# 字段规范: 每节以 `# scan_X_pY` 开头, 正文分条列出, 可选分类标签 [新增节点|修改节点|责任要求|时间要求]', '' (blank line).",
+    "Then 7 section blocks, one per page, with headers exactly: '# scan_1_p1', '# scan_1_p2', '# scan_2_p1', '# scan_2_p2', '# scan_2_p3', '# scan_2_p4', '# scan_2_p5'. Each section body must have exactly these three lines: '[待用户转写 - 沙盒 OCR 不可用]', '[请在此粘贴该页领导批注原文, 每条独立成行]', '[分类标签示例: 新增节点 / 修改节点 / 责任要求 / 时间要求]'. After each section insert a blank line.",
+    "Verify: `grep -c '^# scan_' /projects/sandbox/smmz/scripts/annotations.txt` must print 7. `wc -l /projects/sandbox/smmz/scripts/annotations.txt` must be >= 30.",
+    "Do NOT attempt to read any scan_*.png in this feature. Do NOT attempt OCR. Do NOT invent content. Do NOT read legacy 图一_*/图二_* files for annotation content.",
+    "Update this feature's status to 'completed' and put the final file line count and section count in findings: e.g., 'annotations.txt placeholder created: 38 lines, 7 sections. Awaits user transcription; xlsx pipeline can run against placeholders and will surface them verbatim in 领导批注原文 sheet for user to see exactly what to replace.'"
+  ],
+  "acceptance_criteria": [
+    "/projects/sandbox/smmz/scripts/annotations.txt exists.",
+    "grep -c '^# scan_' scripts/annotations.txt prints exactly 7.",
+    "wc -l scripts/annotations.txt prints >= 30.",
+    "File contains the honest placeholder line '[待用户转写 - 沙盒 OCR 不可用]' - no fabricated annotation content.",
+    "File starts with the multi-line comment header documenting why content is placeholder."
+  ],
+  "verification": [
+    "test -f /projects/sandbox/smmz/scripts/annotations.txt",
+    "[ \"$(grep -c '^# scan_' /projects/sandbox/smmz/scripts/annotations.txt)\" = \"7\" ]",
+    "grep -q '待用户转写' /projects/sandbox/smmz/scripts/annotations.txt",
+    "! grep -qE '新增节点.*[\\u4e00-\\u9fff]{2,}' /projects/sandbox/smmz/scripts/annotations.txt || echo 'note: classifier tags present but no body content allowed beyond placeholder'"
+  ],
+  "blocked_reason": null,
+  "findings": "annotations.txt placeholder created: 41 lines, 7 sections (scan_1_p1, scan_1_p2, scan_2_p1..scan_2_p5). Top header has 5 rationale lines + blank line. Each section body has exactly 3 lines: '[待用户转写 - 沙盒 OCR 不可用]', '[请在此粘贴该页领导批注原文, 每条独立成行]', '[分类标签示例: 新增节点 / 修改节点 / 责任要求 / 时间要求]'. Verified: grep -c '^# scan_' = 7, wc -l = 41 (>=30), '待用户转写' present. No images were read (respecting the reshape); no annotation content fabricated. Awaits user transcription; xlsx pipeline (FEAT-002/003) can run against placeholders and 领导批注原文 sheet will surface them verbatim so user sees exactly where to paste. Git commit deferred to FEAT-004 per plan; still on main branch, file is currently untracked alongside scripts/ directory."
+}
